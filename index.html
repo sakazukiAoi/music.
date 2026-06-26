@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; width: 100%; left: 50%;  }
+        #chart-wrapper { position: relative; width: 400px; height: 380px; margin: 50px auto; }
+        .axis-label { position: absolute; font-weight: bold; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h2>音楽性分析</h2>
+    <div id="chart-wrapper">
+        <div class="axis-label" style="top: -30px; left: 200px; transform: translateX(-50%);">興</div>
+        <div class="axis-label" style="bottom: 0px; left: -30px;">根</div>
+        <div class="axis-label" style="bottom: 0px; right: -30px;">憧</div>
+        <div id="chart-container"></div>
+    </div>
+    <script>
+        function bary(a, b, c, vTop, vLeft, vRight) {
+            return {
+                x: vTop.x * a + vLeft.x * b + vRight.x * c,
+                y: vTop.y * a + vLeft.y * b + vRight.y * c
+            };
+        }
+        function makeLine(svg, x1, y1, x2, y2, color, width) {
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", x1); line.setAttribute("y1", y1);
+            line.setAttribute("x2", x2); line.setAttribute("y2", y2);
+            line.setAttribute("stroke", color || "#ccc");
+            line.setAttribute("stroke-width", width || 1);
+            svg.appendChild(line);
+        }
+
+        const data = {
+            "title": "音楽性分析",
+            "points": [
+                { "label": "長谷川白紙:外", "description": "こわい", "url": "https://youtu.be/IW2scjzHetM?si=boMz1OUQ79pgfMBL", "a": 0.9, "b": 0.1, "c": 0.0 },
+                { "label": "長谷川白紙:恐怖の星", "description": "なぜか知ってる感覚", "url": "https://youtu.be/8g6G8oNPMAw?si=xyD7VvTfyX6n1dzK", "a": 0.8, "b": 0.2, "c": 0.0 },
+                { "label": "長谷川白紙:口の花火", "description": "印象的", "url": "https://youtu.be/YV-Ww7lTyC0?si=6fied9AyE68wiCfI", "a": 1.0, "b": 0.0, "c": 0.0 },
+                { "label": "長谷川白紙&花譜:蕾に雷", "description": "微分音？歌声が特徴", "url": "https://youtu.be/K26fPtPcCys?si=hnsGANKA3JHnGpmC", "a": 0.5, "b": 0.5, "c": 0.0 },
+                { "label": "", "description": "", "url": "", "a": 0.0, "b": 0.0, "c": 0.0 },
+                { "label": "中村佳穂:U", "description": "歌声がかっちょいい〜", "url": "https://youtu.be/R3V4sAXUJ-g?si=2kRSQbWiIEwOmUP1", "a": 0.9, "b": 0.0, "c": 0.1 }
+            ]
+        };
+
+        const size = 400, h = size * Math.sqrt(3) / 2;
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("width", size); svg.setAttribute("height", h);
+
+        const vTop   = { x: size / 2, y: 0 };
+        const vLeft  = { x: 0,        y: h };
+        const vRight = { x: size,     y: h };
+
+        // グリッド
+        for (let i = 1; i < 10; i++) {
+            const r = i / 10, s = 1 - r;
+            const g1s = bary(s, r, 0, vTop, vLeft, vRight);
+            const g1e = bary(s, 0, r, vTop, vLeft, vRight);
+            makeLine(svg, g1s.x, g1s.y, g1e.x, g1e.y);
+            const g2s = bary(r, s, 0, vTop, vLeft, vRight);
+            const g2e = bary(0, s, r, vTop, vLeft, vRight);
+            makeLine(svg, g2s.x, g2s.y, g2e.x, g2e.y);
+            const g3s = bary(r, 0, s, vTop, vLeft, vRight);
+            const g3e = bary(0, r, s, vTop, vLeft, vRight);
+            makeLine(svg, g3s.x, g3s.y, g3e.x, g3e.y);
+        }
+
+        // 外枠
+        const poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+        poly.setAttribute("points", `${vTop.x},${vTop.y} ${vLeft.x},${vLeft.y} ${vRight.x},${vRight.y}`);
+        poly.setAttribute("fill", "none");
+        poly.setAttribute("stroke", "#333");
+        poly.setAttribute("stroke-width", "2");
+        svg.appendChild(poly);
+
+        // プロット
+        data.points.forEach(p => {
+            const pos = bary(p.a, p.b, p.c, vTop, vLeft, vRight);
+            const a = document.createElementNS("http://www.w3.org/2000/svg", "a");
+            a.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", p.url);
+            a.setAttribute("target", "_blank");
+            const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            c.setAttribute("cx", pos.x); c.setAttribute("cy", pos.y);
+            c.setAttribute("r", "10"); c.setAttribute("fill", "#e74c3c");
+            const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+            title.textContent = `${p.label}\n${p.description}`;
+            c.appendChild(title);
+            a.appendChild(c);
+            svg.appendChild(a);
+        });
+
+        document.getElementById('chart-container').appendChild(svg);
+    </script>
+</body>
+</html>
