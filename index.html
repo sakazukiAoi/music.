@@ -29,8 +29,9 @@
             line.setAttribute("stroke", color || "#ccc");
             line.setAttribute("stroke-width", width || 1);
             svg.appendChild(line);
-        }
 
+        }
+//                { "label": "", "description": "", "url": "", "a": 0.0, "b": 0.0, "c": 0.0 },
         const data = {
             "title": "音楽性分析",
             "points": [
@@ -38,8 +39,23 @@
                 { "label": "長谷川白紙:恐怖の星", "description": "なぜか知ってる感覚", "url": "https://youtu.be/8g6G8oNPMAw?si=xyD7VvTfyX6n1dzK", "a": 0.8, "b": 0.2, "c": 0.0 },
                 { "label": "長谷川白紙:口の花火", "description": "印象的", "url": "https://youtu.be/YV-Ww7lTyC0?si=6fied9AyE68wiCfI", "a": 1.0, "b": 0.0, "c": 0.0 },
                 { "label": "長谷川白紙&花譜:蕾に雷", "description": "微分音？歌声が特徴", "url": "https://youtu.be/K26fPtPcCys?si=hnsGANKA3JHnGpmC", "a": 0.5, "b": 0.5, "c": 0.0 },
-                { "label": "中村佳穂:シャロン", "description": "優しいね", "url": "https://youtu.be/Q6YAKgitUfA?si=jWnz2TqRDGF6YVHR", "a": 0.2, "b": 0.4, "c": 0.4 },
-                { "label": "中村佳穂:U", "description": "歌声がかっちょいい〜", "url": "https://youtu.be/R3V4sAXUJ-g?si=2kRSQbWiIEwOmUP1", "a": 0.9, "b": 0.0, "c": 0.1 }
+                { "label": "中村佳穂:シャロン", "description": "優しいね", "url": "https://youtu.be/Q6YAKgitUfA?si=jWnz2TqRDGF6YVHR", "a": 0.4, "b": 0.2, "c": 0.4 },
+                { "label": "中村佳穂:U", "description": "歌声がかっちょいい〜", "url": "https://youtu.be/R3V4sAXUJ-g?si=2kRSQbWiIEwOmUP1", "a": 0.9, "b": 0.0, "c": 0.1 },
+                { "label": "中村佳穂:アイミル/Hank ver.LIVEWIRE", "description": "音楽が、歌を歌っているような感じ", "url": "https://youtu.be/hx2xtGSqLw4?si=I30h0a4qS0h0o0nf", "a": 0.1, "b": 0.0, "c": 0.9 },
+                { "label": "Ç¢Çª:sukuwalation", "description": "劣情", "url": "https://youtu.be/i-5JSqvNKHI?si=JrOcK9L6O2rUuO3P", "a": 0.3, "b": 0.6, "c": 0.1 },
+                { "label": "Ç¢Çª:ブラɞ˚˙キイノゥ", "description": "この感覚をよく知っている  生きて生きて生きて！", "url": "https://youtu.be/agAg2A4WhU4?si=ANhSSY5P1XlaKiej", "a": 0.1, "b": 0.9, "c": 0.0 },
+                { "label": "Ç¢Çª:isomers", "description": "青春だわな", "url": "https://youtu.be/IKEuSkaw784?si=wBYijhDwpfcONgO4", "a": 0.0, "b": 0.8, "c": 0.2 },
+                { "label": "Ç¢Çª:animus", "description": "劣情", "url": "https://youtu.be/7GNAytNMjoo?si=00UkntEdjliScWJC", "a": 0.0, "b": 1.0, "c": 0.0 },
+                { "label": "林田匠", "description": "私だけの音楽", "url": "https://youtu.be/Ka2IlKMNJzs?si=iGZF9r1tmkCjDbiu", "a": 0.0, "b": 0.5, "c": 0.5 },
+                { "label": "rinri:待ってて、彼岸で", "description": "悲しさ、", "url": "https://youtu.be/yznvJ2XXP70?si=5tILLPVuGZ6GXp_G", "a": 0.0, "b": 0.2, "c": 0.8 },
+                { "label": "中瀬ミル:おちてくね", "description": "", "url": "https://youtu.be/2Ji799deB1o?si=0RZlnE1JHuj9nsJ6", "a": 0.0, "b": 0.9, "c": 0.1 },
+                { "label": "また切ない世界を生きる:御神双村", "description": "", "url": "https://youtu.be/vWVIf2urxY4?si=H4UPJOolEuyCGsB_", "a": 0.3, "b": 0.7, "c": 0.0 },
+                { "label": "シャノン:四十九日", "description": "好きが詰め込まれすぎている", "url": "https://youtu.be/6QcC9L-Y5ZM?si=ofQGED2GVDP3EfpX", "a": 0.3, "b": 0.6, "c": 0.1 },
+                { "label": "笹川真生:ですから灼けました", "description": "あ”！", "url": "https://youtu.be/5kv1nb9PZoM?si=az2ts0KDfoHgWygm", "a": 0.2, "b": 0.8, "c": 0.0 },
+                { "label": "笹川真生:ないてわめいてきらめいて", "description": "あ”！", "url": "https://youtu.be/S9gL7F1vikw?si=w6NsJNIW5wgLoXxW", "a": 0.1, "b": 0.8, "c": 0.1 },
+                { "label": "カンザキイオリ:不器用な男", "description": "イイ", "url": "https://youtu.be/rtHi7P5tb_s?si=fZpJzd61Z4nWztrX", "a": 0.1, "b": 0.5, "c": 0.4 },
+                { "label": "kaza:もう二度と会えないといいね！", "description": "kazaさんを知ったきっかけ", "url": "https://youtu.be/rcI_6b0-hso?si=xInHyv1eOBdd-fns", "a": 0.3, "b": 0.5, "c": 0.2 },
+                { "label": "kaza:アンテナ", "description": "歌声、知ってるようで知らない", "url": "https://youtu.be/DX-0OZqcXow", "a": 0.3, "b": 0.4, "c": 0.3 }
             ]
         };
 
